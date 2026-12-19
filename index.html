@@ -165,6 +165,7 @@
     let mostrarMonto = true;
     let datosGrupos = [];
     let semanasSeleccionadas = []; // vacío = todas
+    let mapaSemanasPorNum = {};
     let timerValidacion = null;
     let ctrlNombre = null;
     let ctrlBusqueda = null;
@@ -210,10 +211,28 @@
       return (m >= 1 && m <= 12) ? meses[m - 1] : 'Otras fechas';
     }
 
+    function sincronizarFechasConSemanas() {
+      const iniInput = document.getElementById('fechaInicio');
+      const finInput = document.getElementById('fechaFin');
+      if (semanasSeleccionadas.length === 0) {
+        iniInput.value = '';
+        finInput.value = '';
+        return;
+      }
+      const rangos = semanasSeleccionadas
+        .map(n => mapaSemanasPorNum[n])
+        .filter(r => r && r.desde && r.hasta);
+      if (rangos.length) {
+        iniInput.value = rangos.map(r => r.desde).sort()[0];
+        finInput.value = rangos.map(r => r.hasta).sort().slice(-1)[0];
+      }
+    }
+
     function renderChecksSemanas(semanas, permitidas) {
       const cont = document.getElementById('gruposMesesCont');
       if (!cont || !Array.isArray(semanas)) return;
       const setPermitidas = new Set((permitidas || []).map(String));
+      mapaSemanasPorNum = {};
 
       const visibles = setPermitidas.size > 0
         ? semanas.filter(s => setPermitidas.has(String(s.numero || (s.orden + 10))))
@@ -221,6 +240,8 @@
 
       const porMes = {};
       visibles.forEach(s => {
+        const num = String(s.numero || (s.orden + 10));
+        mapaSemanasPorNum[num] = { desde: s.desde || '', hasta: s.hasta || '' };
         const refIso = s.hasta || s.desde || '';
         const mesLabel = `${obtenerNombreMesDesdeIso(refIso)} ${String(refIso).slice(0, 4)}`.trim();
         if (!porMes[mesLabel]) porMes[mesLabel] = [];
@@ -248,6 +269,8 @@
           </details>
         `;
       }).join('');
+
+      sincronizarFechasConSemanas();
     }
 
     function toggleSemanaMulti(chk) {
@@ -258,6 +281,7 @@
         semanasSeleccionadas = semanasSeleccionadas.filter(x => x !== val);
       }
       document.getElementById('btnSemTodas').classList.toggle('active-week', semanasSeleccionadas.length === 0);
+      sincronizarFechasConSemanas();
     }
 
     function seleccionarTodasSemanas() {
