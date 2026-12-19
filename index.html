@@ -42,9 +42,15 @@
     .chip-date {
       padding: 4px 10px; border: 1px solid #cbd5e1; background: #f8fafc;
       border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 600; color: #1e293b;
+      display: inline-flex; align-items: center; gap: 4px;
     }
     .chip-date:hover { background: #e2e8f0; }
     .chip-date.active-week { border-color: #0f766e; background: #ccfbf1; color: #115e59; }
+    .badge-recargas {
+      margin-left: auto; font-weight: 700; color: #0f766e;
+      background: #f0fdfa; border: 1px solid #99f6e4;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; display: none;
+    }
     .msg-error { background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; display: none; font-weight: 600; }
 
     .week-card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 16px; margin-bottom: 20px; }
@@ -132,11 +138,10 @@
       </div>
 
       <div class="quick-dates" id="quickDatesBar">
-        <span>Rango rápido:</span>
-        <button type="button" class="chip-date" data-desde="2026-11-30" data-hasta="2026-12-06" onclick="setRango('2026-11-30','2026-12-06')">Semana 10 (30/11 - 06/12)</button>
-        <button type="button" class="chip-date" data-desde="2026-12-07" data-hasta="2026-12-13" onclick="setRango('2026-12-07','2026-12-13')">Semana 11 (07/12 - 13/12)</button>
-        <span id="chipsSemanasExtra"></span>
-        <button type="button" class="chip-date" data-desde="" data-hasta="" onclick="setRango('','')">Todas las semanas</button>
+        <span>Semanas:</span>
+        <button type="button" class="chip-date active-week" id="btnSemTodas" onclick="seleccionarTodasSemanas()">Todas</button>
+        <span id="checksSemanas" style="display:inline-flex;flex-wrap:wrap;gap:6px;"></span>
+        <span id="badgeRecargasHasta" class="badge-recargas"></span>
       </div>
     </div>
 
@@ -150,14 +155,10 @@
     let nombreActual = 'Activador';
     let mostrarMonto = true;
     let datosGrupos = [];
+    let semanasSeleccionadas = []; // vacío = todas
     let timerValidacion = null;
     let ctrlNombre = null;
     let ctrlBusqueda = null;
-
-    function setRango(ini, fin) {
-      document.getElementById('fechaInicio').value = ini;
-      document.getElementById('fechaFin').value = fin;
-    }
 
     function programarValidacionNombre() {
       clearTimeout(timerValidacion);
@@ -176,34 +177,66 @@
       return res.json();
     }
 
-    function marcarSemanaActiva(rangoPermitido) {
-      const desde = (rangoPermitido && rangoPermitido.desde) || '';
-      const hasta = (rangoPermitido && rangoPermitido.hasta) || '';
-      const chips = document.querySelectorAll('#quickDatesBar .chip-date');
-      chips.forEach(btn => {
-        const bDesde = btn.getAttribute('data-desde') || '';
-        const bHasta = btn.getAttribute('data-hasta') || '';
-        const isMatch = Boolean(desde || hasta) && bDesde === desde && bHasta === hasta;
-        btn.classList.toggle('active-week', isMatch);
-      });
+    function actualizarBadgeRecargas(iso) {
+      const el = document.getElementById('badgeRecargasHasta');
+      if (!el) return;
+      if (!iso) {
+        el.style.display = 'none';
+        el.textContent = '';
+        return;
+      }
+      const [y, m, d] = iso.split('-');
+      el.textContent = `Recargas (UR) hasta: ${d}/${m}/${y.slice(-2)}`;
+      el.style.display = 'inline-flex';
     }
 
-    async function cargarSemanasRapidas() {
-      const cont = document.getElementById('chipsSemanasExtra');
-      if (!cont) return;
+    function renderChecksSemanas(semanas, permitidas) {
+      const cont = document.getElementById('checksSemanas');
+      if (!cont || !Array.isArray(semanas)) return;
+      const setPermitidas = new Set((permitidas || []).map(String));
+
+      const visibles = setPermitidas.size > 0
+        ? semanas.filter(s => setPermitidas.has(String(s.numero || (s.orden + 10))))
+        : semanas;
+
+      cont.innerHTML = visibles.map(s => {
+        const num = String(s.numero || (s.orden + 10));
+        const checked = semanasSeleccionadas.includes(num) ? 'checked' : '';
+        return `
+          <label class="chip-date" title="${s.label}">
+            <input type="checkbox" value="${num}" ${checked} onchange="toggleSemanaMulti(this)" />
+            Sem ${num}
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleSemanaMulti(chk) {
+      const val = String(chk.value);
+      if (chk.checked) {
+        if (!semanasSeleccionadas.includes(val)) semanasSeleccionadas.push(val);
+      } else {
+        semanasSeleccionadas = semanasSeleccionadas.filter(x => x !== val);
+      }
+      document.getElementById('btnSemTodas').classList.toggle('active-week', semanasSeleccionadas.length === 0);
+    }
+
+    function seleccionarTodasSemanas() {
+      semanasSeleccionadas = [];
+      document.querySelectorAll('#checksSemanas input[type="checkbox"]').forEach(c => (c.checked = false));
+      document.getElementById('btnSemTodas').classList.add('active-week');
+      document.getElementById('fechaInicio').value = '';
+      document.getElementById('fechaFin').value = '';
+    }
+
+    async function cargarConfigInicial() {
       try {
         const res = await llamarApi({ action: 'semanas' });
         if (!res || !res.ok) return;
-
-        if (Array.isArray(res.semanas)) {
-          const extras = res.semanas.filter(s => s.desde !== '2026-11-30' && s.desde !== '2026-12-07');
-          cont.innerHTML = extras.map(s =>
-            `<button type="button" class="chip-date" data-desde="${s.desde}" data-hasta="${s.hasta}" onclick="setRango('${s.desde}','${s.hasta}')">${s.label}</button>`
-          ).join('');
-        }
-        marcarSemanaActiva(res.rangoPermitido);
+        actualizarBadgeRecargas(res.recargasHasta);
+        renderChecksSemanas(res.semanas, res.semanasPermitidas);
       } catch (e) {
-        // Conserva los botones fijos si falla la consulta inicial
+        // Silencioso si aún no hay conexión
       }
     }
 
@@ -370,14 +403,16 @@
           action: 'buscar',
           criterio,
           fechaInicio: fIni,
-          fechaFin: fFin
+          fechaFin: fFin,
+          semanas: semanasSeleccionadas.join(',')
         }, ctrlBusqueda.signal);
 
         btn.disabled = false;
         btn.textContent = 'Buscar';
 
-        if (res && res.rangoPermitido) {
-          marcarSemanaActiva(res.rangoPermitido);
+        if (res) {
+          actualizarBadgeRecargas(res.recargasHasta);
+          renderChecksSemanas(res.semanasDisponibles, res.semanasPermitidas);
         }
 
         if (!res || !res.ok) {
@@ -493,7 +528,7 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', cargarSemanasRapidas);
+    window.addEventListener('DOMContentLoaded', cargarConfigInicial);
   </script>
 </body>
 </html>
