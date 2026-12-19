@@ -38,18 +38,18 @@
       font-size: 13.5px; font-weight: 700; cursor: pointer; height: 40px; display: none;
     }
     .btn-export-all:hover { background: #115e59; }
-    .quick-dates { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12.5px; color: #475569; }
+    .quick-dates { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; font-size: 12.5px; color: #475569; }
     .chip-date {
-      padding: 4px 10px; border: 1px solid #cbd5e1; background: #f8fafc;
+      padding: 5px 11px; border: 1px solid #cbd5e1; background: #f8fafc;
       border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 600; color: #1e293b;
-      display: inline-flex; align-items: center; gap: 4px;
+      display: inline-flex; align-items: center; gap: 5px;
     }
     .chip-date:hover { background: #e2e8f0; }
     .chip-date.active-week { border-color: #0f766e; background: #ccfbf1; color: #115e59; }
     .badge-recargas {
       margin-left: auto; font-weight: 700; color: #0f766e;
       background: #f0fdfa; border: 1px solid #99f6e4;
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; display: none;
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; display: inline-flex; align-items: center;
     }
     .msg-error { background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; display: none; font-weight: 600; }
 
@@ -138,10 +138,19 @@
       </div>
 
       <div class="quick-dates" id="quickDatesBar">
-        <span>Semanas:</span>
-        <button type="button" class="chip-date active-week" id="btnSemTodas" onclick="seleccionarTodasSemanas()">Todas</button>
-        <span id="checksSemanas" style="display:inline-flex;flex-wrap:wrap;gap:6px;"></span>
-        <span id="badgeRecargasHasta" class="badge-recargas"></span>
+        <details id="menuMesesSemanas" open style="position:relative;">
+          <summary class="chip-date" style="list-style:none;font-weight:700;">
+            Meses / Semanas (1, varias o todas)
+          </summary>
+          <div id="panelMesesSemanas" style="margin-top:8px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;display:flex;flex-direction:column;gap:8px;min-width:320px;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="chip-date active-week" id="btnSemTodas" onclick="seleccionarTodasSemanas()">Todas</button>
+            </div>
+            <div id="gruposMesesCont" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </details>
+
+        <span id="badgeRecargasHasta" class="badge-recargas">Recargas hasta: sin configurar</span>
       </div>
     </div>
 
@@ -181,17 +190,28 @@
       const el = document.getElementById('badgeRecargasHasta');
       if (!el) return;
       if (!iso) {
-        el.style.display = 'none';
-        el.textContent = '';
+        el.textContent = 'Recargas hasta: sin configurar';
         return;
       }
-      const [y, m, d] = iso.split('-');
-      el.textContent = `Recargas (UR) hasta: ${d}/${m}/${y.slice(-2)}`;
-      el.style.display = 'inline-flex';
+      const partes = String(iso).split('-');
+      if (partes.length === 3) {
+        el.textContent = `Recargas hasta: ${partes[2]}/${partes[1]}/${partes[0].slice(-2)}`;
+      } else {
+        el.textContent = `Recargas hasta: ${iso}`;
+      }
+    }
+
+    function obtenerNombreMesDesdeIso(iso) {
+      const meses = [
+        'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+        'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+      ];
+      const m = parseInt(String(iso || '').split('-')[1], 10);
+      return (m >= 1 && m <= 12) ? meses[m - 1] : 'Otras fechas';
     }
 
     function renderChecksSemanas(semanas, permitidas) {
-      const cont = document.getElementById('checksSemanas');
+      const cont = document.getElementById('gruposMesesCont');
       if (!cont || !Array.isArray(semanas)) return;
       const setPermitidas = new Set((permitidas || []).map(String));
 
@@ -199,14 +219,33 @@
         ? semanas.filter(s => setPermitidas.has(String(s.numero || (s.orden + 10))))
         : semanas;
 
-      cont.innerHTML = visibles.map(s => {
-        const num = String(s.numero || (s.orden + 10));
-        const checked = semanasSeleccionadas.includes(num) ? 'checked' : '';
+      const porMes = {};
+      visibles.forEach(s => {
+        const refIso = s.hasta || s.desde || '';
+        const mesLabel = `${obtenerNombreMesDesdeIso(refIso)} ${String(refIso).slice(0, 4)}`.trim();
+        if (!porMes[mesLabel]) porMes[mesLabel] = [];
+        porMes[mesLabel].push(s);
+      });
+
+      cont.innerHTML = Object.entries(porMes).map(([mes, lista]) => {
+        const checks = lista.map(s => {
+          const num = String(s.numero || (s.orden + 10));
+          const checked = semanasSeleccionadas.includes(num) ? 'checked' : '';
+          return `
+            <label class="chip-date" title="${s.label || ''}">
+              <input type="checkbox" value="${num}" ${checked} onchange="toggleSemanaMulti(this)" />
+              Sem ${num}
+            </label>
+          `;
+        }).join('');
+
         return `
-          <label class="chip-date" title="${s.label}">
-            <input type="checkbox" value="${num}" ${checked} onchange="toggleSemanaMulti(this)" />
-            Sem ${num}
-          </label>
+          <details open style="border-top:1px solid #e2e8f0;padding-top:6px;">
+            <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:6px;">
+              Mes: ${mes}
+            </summary>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">${checks}</div>
+          </details>
         `;
       }).join('');
     }
@@ -223,7 +262,7 @@
 
     function seleccionarTodasSemanas() {
       semanasSeleccionadas = [];
-      document.querySelectorAll('#checksSemanas input[type="checkbox"]').forEach(c => (c.checked = false));
+      document.querySelectorAll('#gruposMesesCont input[type="checkbox"]').forEach(c => (c.checked = false));
       document.getElementById('btnSemTodas').classList.add('active-week');
       document.getElementById('fechaInicio').value = '';
       document.getElementById('fechaFin').value = '';
