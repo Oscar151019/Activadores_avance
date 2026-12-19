@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consulta de Activadores</title>
+  <title>Consulta de Activadores - Avance</title>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
@@ -45,6 +45,10 @@
     }
     .chip-date:hover { background: #e2e8f0; }
     .msg-error { background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; display: none; font-weight: 600; }
+    .notice-hidden {
+      background: #fef3c7; color: #92400e; padding: 8px 14px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 700; margin-bottom: 12px; display: none;
+    }
 
     .week-card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 16px; margin-bottom: 20px; }
     .week-header {
@@ -74,6 +78,7 @@
 
     .pxq-panel { display: none; margin-bottom: 14px; }
     .grid-pxq { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; }
+    .grid-pxq.solo { grid-template-columns: 1fr; }
     @media (max-width: 900px) { .grid-pxq { grid-template-columns: 1fr; } }
 
     .mini-box { border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
@@ -138,6 +143,7 @@
     </div>
 
     <div id="msgError" class="msg-error"></div>
+    <div id="noticeHidden" class="notice-hidden">Los montos a cobrar están ocultos por configuración del administrador.</div>
     <div id="zonaCaptura"><div id="resultados"></div></div>
   </div>
 
@@ -145,6 +151,7 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbwcUDq7Lnyfy1C1q4qzKDHyrSei-ZzUFoaO0vVwmpvy4FX7-_H2pO2koFp4PAkVG4opMg/exec';
 
     let nombreActual = 'Activador';
+    let mostrarMonto = true;
     let datosGrupos = [];
     let timerValidacion = null;
     let ctrlNombre = null;
@@ -192,7 +199,11 @@
       }
     }
 
-    function money(n) { return 'S/ ' + Number(n || 0).toFixed(2); }
+    function money(n) {
+      if (!mostrarMonto) return '—';
+      return 'S/ ' + Number(n || 0).toFixed(2);
+    }
+
     function limpiarNombreArchivo(txt) { return String(txt || 'reporte').trim().replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, ''); }
 
     function descargarCanvas(canvas, filename) {
@@ -272,10 +283,22 @@
       const subPxq = pxq.subtotal;
       const totalFinal = subEsq + subPxq;
 
+      const consolidadoHtml = mostrarMonto ? `
+        <div class="mini-box">
+          <h4>Consolidado de Pago</h4>
+          <table>
+            <tr><th class="left">Rubro</th><th>Detalle</th><th>Monto</th></tr>
+            <tr><td class="left">Subtotal Esquema</td><td>${op.nombre} (${op.formulaTxt})</td><td><strong>${money(subEsq)}</strong></td></tr>
+            <tr><td class="left">Subtotal PXQ</td><td>Diferencia restante</td><td><strong>${money(subPxq)}</strong></td></tr>
+            <tr class="grand-total"><td class="left" colspan="2">TOTAL A PAGAR (ESQUEMA + PXQ)</td><td>${money(totalFinal)}</td></tr>
+          </table>
+        </div>
+      ` : '';
+
       const panel = document.getElementById('pxq-panel-' + idx);
       panel.style.display = 'block';
       panel.innerHTML = `
-        <div class="grid-pxq">
+        <div class="grid-pxq ${mostrarMonto ? '' : 'solo'}">
           <div class="mini-box">
             <h4>PXQ sobre diferencia (${op.nombre})</h4>
             <table>
@@ -287,16 +310,7 @@
               <tr class="total-row"><td class="left" colspan="5">Subtotal PXQ</td><td>${money(subPxq)}</td></tr>
             </table>
           </div>
-
-          <div class="mini-box">
-            <h4>Consolidado de Pago</h4>
-            <table>
-              <tr><th class="left">Rubro</th><th>Detalle</th><th>Monto</th></tr>
-              <tr><td class="left">Subtotal Esquema</td><td>${op.nombre} (${op.formulaTxt})</td><td><strong>${money(subEsq)}</strong></td></tr>
-              <tr><td class="left">Subtotal PXQ</td><td>Diferencia restante</td><td><strong>${money(subPxq)}</strong></td></tr>
-              <tr class="grand-total"><td class="left" colspan="2">TOTAL A PAGAR (ESQUEMA + PXQ)</td><td>${money(totalFinal)}</td></tr>
-            </table>
-          </div>
+          ${consolidadoHtml}
         </div>
       `;
     }
@@ -308,9 +322,11 @@
       const btn = document.getElementById('btnBuscar');
       const btnAll = document.getElementById('btnExportAll');
       const err = document.getElementById('msgError');
+      const notice = document.getElementById('noticeHidden');
       const cont = document.getElementById('resultados');
 
       err.style.display = 'none';
+      notice.style.display = 'none';
       btnAll.style.display = 'none';
       cont.innerHTML = '';
       datosGrupos = [];
@@ -341,6 +357,8 @@
         }
 
         nombreActual = res.nombre || criterio;
+        mostrarMonto = (res.mostrarMonto !== false);
+        notice.style.display = mostrarMonto ? 'none' : 'block';
         document.getElementById('nombrePreview').textContent = nombreActual;
         datosGrupos = res.grupos || [];
         btnAll.style.display = 'inline-block';
@@ -349,7 +367,8 @@
           const t = g.totales;
           const optsHtml = (g.opcionesEsquema || []).map(o => {
             const tag = !o.disponible ? ' (No alcanza)' : (o.descuentoUr > 0 ? ' (-90 UR)' : '');
-            return `<option value="${o.id}" ${!o.disponible ? 'disabled' : ''}>${o.label} — ${money(o.subtotal)}${tag}</option>`;
+            const montoTxt = mostrarMonto ? ` — ${money(o.subtotal)}` : '';
+            return `<option value="${o.id}" ${!o.disponible ? 'disabled' : ''}>${o.label}${montoTxt}${tag}</option>`;
           }).join('');
 
           const filasEsq = (g.opcionesEsquema || []).filter(o => o.id !== 'NONE').map(o => {
