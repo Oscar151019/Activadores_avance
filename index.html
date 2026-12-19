@@ -44,11 +44,8 @@
       border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 600; color: #1e293b;
     }
     .chip-date:hover { background: #e2e8f0; }
+    .chip-date.active-week { border-color: #0f766e; background: #ccfbf1; color: #115e59; }
     .msg-error { background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; display: none; font-weight: 600; }
-    .notice-hidden {
-      background: #fef3c7; color: #92400e; padding: 8px 14px; border-radius: 8px;
-      font-size: 12.5px; font-weight: 700; margin-bottom: 12px; display: none;
-    }
 
     .week-card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 16px; margin-bottom: 20px; }
     .week-header {
@@ -134,16 +131,16 @@
         </div>
       </div>
 
-      <div class="quick-dates">
+      <div class="quick-dates" id="quickDatesBar">
         <span>Rango rápido:</span>
-        <button type="button" class="chip-date" onclick="setRango('2026-11-30','2026-12-06')">Semana 10 (30/11 - 06/12)</button>
-        <button type="button" class="chip-date" onclick="setRango('2026-12-07','2026-12-13')">Semana 11 (07/12 - 13/12)</button>
-        <button type="button" class="chip-date" onclick="setRango('','')">Todas las semanas</button>
+        <button type="button" class="chip-date" data-desde="2026-11-30" data-hasta="2026-12-06" onclick="setRango('2026-11-30','2026-12-06')">Semana 10 (30/11 - 06/12)</button>
+        <button type="button" class="chip-date" data-desde="2026-12-07" data-hasta="2026-12-13" onclick="setRango('2026-12-07','2026-12-13')">Semana 11 (07/12 - 13/12)</button>
+        <span id="chipsSemanasExtra"></span>
+        <button type="button" class="chip-date" data-desde="" data-hasta="" onclick="setRango('','')">Todas las semanas</button>
       </div>
     </div>
 
     <div id="msgError" class="msg-error"></div>
-    <div id="noticeHidden" class="notice-hidden">Los montos a cobrar están ocultos por configuración del administrador.</div>
     <div id="zonaCaptura"><div id="resultados"></div></div>
   </div>
 
@@ -177,6 +174,37 @@
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
+    }
+
+    function marcarSemanaActiva(rangoPermitido) {
+      const desde = (rangoPermitido && rangoPermitido.desde) || '';
+      const hasta = (rangoPermitido && rangoPermitido.hasta) || '';
+      const chips = document.querySelectorAll('#quickDatesBar .chip-date');
+      chips.forEach(btn => {
+        const bDesde = btn.getAttribute('data-desde') || '';
+        const bHasta = btn.getAttribute('data-hasta') || '';
+        const isMatch = Boolean(desde || hasta) && bDesde === desde && bHasta === hasta;
+        btn.classList.toggle('active-week', isMatch);
+      });
+    }
+
+    async function cargarSemanasRapidas() {
+      const cont = document.getElementById('chipsSemanasExtra');
+      if (!cont) return;
+      try {
+        const res = await llamarApi({ action: 'semanas' });
+        if (!res || !res.ok) return;
+
+        if (Array.isArray(res.semanas)) {
+          const extras = res.semanas.filter(s => s.desde !== '2026-11-30' && s.desde !== '2026-12-07');
+          cont.innerHTML = extras.map(s =>
+            `<button type="button" class="chip-date" data-desde="${s.desde}" data-hasta="${s.hasta}" onclick="setRango('${s.desde}','${s.hasta}')">${s.label}</button>`
+          ).join('');
+        }
+        marcarSemanaActiva(res.rangoPermitido);
+      } catch (e) {
+        // Conserva los botones fijos si falla la consulta inicial
+      }
     }
 
     async function validarNombre() {
@@ -322,11 +350,9 @@
       const btn = document.getElementById('btnBuscar');
       const btnAll = document.getElementById('btnExportAll');
       const err = document.getElementById('msgError');
-      const notice = document.getElementById('noticeHidden');
       const cont = document.getElementById('resultados');
 
       err.style.display = 'none';
-      notice.style.display = 'none';
       btnAll.style.display = 'none';
       cont.innerHTML = '';
       datosGrupos = [];
@@ -350,6 +376,10 @@
         btn.disabled = false;
         btn.textContent = 'Buscar';
 
+        if (res && res.rangoPermitido) {
+          marcarSemanaActiva(res.rangoPermitido);
+        }
+
         if (!res || !res.ok) {
           err.textContent = (res && res.mensaje) ? res.mensaje : 'No se encontraron datos.';
           err.style.display = 'block';
@@ -358,7 +388,6 @@
 
         nombreActual = res.nombre || criterio;
         mostrarMonto = (res.mostrarMonto !== false);
-        notice.style.display = mostrarMonto ? 'none' : 'block';
         document.getElementById('nombrePreview').textContent = nombreActual;
         datosGrupos = res.grupos || [];
         btnAll.style.display = 'inline-block';
@@ -463,6 +492,8 @@
         err.style.display = 'block';
       }
     }
+
+    window.addEventListener('DOMContentLoaded', cargarSemanasRapidas);
   </script>
 </body>
 </html>
