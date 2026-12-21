@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consulta de Activadores - Avance</title>
+  <title>Consulta de Activadores</title>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
@@ -38,6 +38,25 @@
       font-size: 13.5px; font-weight: 700; cursor: pointer; height: 40px; display: none;
     }
     .btn-export-all:hover { background: #115e59; }
+
+    .admin-bar {
+      display: none; margin-top: 14px; padding: 12px; border-radius: 8px;
+      background: #f8fafc; border: 1px dashed #94a3b8;
+      flex-wrap: wrap; gap: 10px; align-items: end;
+    }
+    .admin-badge {
+      background: #0f766e; color: #fff; font-size: 12px; font-weight: 700;
+      padding: 6px 10px; border-radius: 999px; align-self: center;
+    }
+    .btn-sec {
+      padding: 9px 14px; background: #0f766e; color: #fff; border: none;
+      border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; height: 40px;
+    }
+    .btn-dark {
+      padding: 9px 14px; background: #1e293b; color: #fff; border: none;
+      border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; height: 40px;
+    }
+
     .quick-dates { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; font-size: 12.5px; color: #475569; }
     .chip-date {
       padding: 5px 11px; border: 1px solid #cbd5e1; background: #f8fafc;
@@ -90,7 +109,7 @@
       letter-spacing: 0.4px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; color: #334155;
     }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; white-space: nowrap; }
     th { background: #f8fafc; color: #475569; font-weight: 600; }
     td.left, th.left { text-align: left; }
     .ok { color: #15803d; font-weight: 700; }
@@ -99,14 +118,23 @@
     .total-row td { background: #f1f5f9; font-weight: 700; border-top: 2px solid #cbd5e1; color: #0f172a; }
     .grand-total td { background: #dbeafe; font-weight: 800; border-top: 2px solid #1d4ed8; color: #1e3a8a; font-size: 13.5px; }
 
+    .detalle-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
     .toggle-btn {
       display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
       background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px;
       font-size: 13px; font-weight: 600; color: #1e293b; cursor: pointer;
     }
     .toggle-btn:hover { background: #e2e8f0; }
-    .detalle-wrap { display: none; margin-top: 10px; overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 8px; }
-    .detalle-wrap table th { background: #1e293b; color: #fff; }
+    .btn-img-det {
+      padding: 7px 13px; background: #0f766e; color: #fff; border: none;
+      border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .detalle-wrap { display: none; margin-top: 10px; }
+    .detalle-capture {
+      background: #fff; padding: 10px; border-radius: 8px;
+      border: 1px solid #e2e8f0; overflow-x: auto;
+    }
+    .detalle-capture table th { background: #1e293b; color: #fff; }
   </style>
 </head>
 <body>
@@ -115,7 +143,7 @@
       <div class="row-controls">
         <div>
           <label for="inputDni">1. DNI o código</label>
-          <input type="text" id="inputDni" placeholder="Ej. 1" oninput="programarValidacionNombre()" onblur="validarNombre()" onkeydown="if(event.key==='Enter') ejecutarBusqueda()" />
+          <input type="text" id="inputDni" placeholder="Ej. 1 o 20514164909" oninput="programarValidacionNombre()" onblur="validarNombre()" onkeydown="if(event.key==='Enter') ejecutarBusqueda()" />
         </div>
         <div>
           <label>Nombre asociado</label>
@@ -130,11 +158,23 @@
           <input type="date" id="fechaFin" value="2026-12-06" />
         </div>
         <div>
-          <button class="btn-primary" onclick="ejecutarBusqueda()" id="btnBuscar">Buscar</button>
+          <button class="btn-primary" onclick="ejecutarBusqueda(false)" id="btnBuscar">Buscar</button>
         </div>
         <div>
           <button class="btn-export-all" onclick="exportarTodo()" id="btnExportAll">Exportar PNG</button>
         </div>
+      </div>
+
+      <div class="admin-bar" id="adminBar">
+        <span class="admin-badge">MODO ADMIN</span>
+        <div style="min-width:260px;flex:1;">
+          <label for="selActivador">Buscar activador por nombre</label>
+          <select id="selActivador" onchange="ejecutarBusqueda(false)">
+            <option value="">Selecciona un activador...</option>
+          </select>
+        </div>
+        <button type="button" class="btn-sec" onclick="ejecutarBusqueda(true)">Ver a todos</button>
+        <button type="button" class="btn-dark" onclick="limpiarAdmin()">Limpiar</button>
       </div>
 
       <div class="quick-dates" id="quickDatesBar">
@@ -160,15 +200,20 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwcUDq7Lnyfy1C1q4qzKDHyrSei-ZzUFoaO0vVwmpvy4FX7-_H2pO2koFp4PAkVG4opMg/exec';
+    const ADMIN_CODE = '20514164909';
 
     let nombreActual = 'Activador';
     let mostrarMonto = true;
     let datosGrupos = [];
-    let semanasSeleccionadas = []; // vacío = todas
+    let semanasSeleccionadas = [];
     let mapaSemanasPorNum = {};
     let timerValidacion = null;
     let ctrlNombre = null;
     let ctrlBusqueda = null;
+
+    function esAdminInput() {
+      return document.getElementById('inputDni').value.trim() === ADMIN_CODE;
+    }
 
     function programarValidacionNombre() {
       clearTimeout(timerValidacion);
@@ -185,6 +230,16 @@
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
+    }
+
+    function poblarListaActivadores(lista) {
+      const sel = document.getElementById('selActivador');
+      if (!sel || !Array.isArray(lista)) return;
+      const prev = sel.value;
+      sel.innerHTML =
+        `<option value="">Selecciona un activador...</option>` +
+        lista.map(n => `<option value="${n.replace(/"/g, '&quot;')}">${n}</option>`).join('');
+      if (lista.includes(prev)) sel.value = prev;
     }
 
     function actualizarBadgeRecargas(iso) {
@@ -293,20 +348,42 @@
     }
 
     async function cargarConfigInicial() {
+      const admin = esAdminInput();
+      document.getElementById('adminBar').style.display = admin ? 'flex' : 'none';
       try {
-        const res = await llamarApi({ action: 'semanas' });
+        const res = await llamarApi({
+          action: 'semanas',
+          adminCode: admin ? ADMIN_CODE : ''
+        });
         if (!res || !res.ok) return;
         actualizarBadgeRecargas(res.recargasHasta);
         renderChecksSemanas(res.semanas, res.semanasPermitidas);
-      } catch (e) {
-        // Silencioso si aún no hay conexión
-      }
+        if (admin && Array.isArray(res.activadores)) {
+          poblarListaActivadores(res.activadores);
+        }
+      } catch (e) {}
     }
 
     async function validarNombre() {
       const val = document.getElementById('inputDni').value.trim();
       const box = document.getElementById('nombrePreview');
-      if (!val) { box.textContent = 'Escribe un DNI o código...'; return; }
+      const adminBar = document.getElementById('adminBar');
+
+      if (!val) {
+        adminBar.style.display = 'none';
+        box.textContent = 'Escribe un DNI o código...';
+        return;
+      }
+
+      if (val === ADMIN_CODE) {
+        adminBar.style.display = 'flex';
+        nombreActual = 'ADMIN — Peru Best Deals S.A.C.';
+        box.textContent = nombreActual;
+        cargarConfigInicial();
+        return;
+      }
+
+      adminBar.style.display = 'none';
       if (ctrlNombre) ctrlNombre.abort();
       ctrlNombre = new AbortController();
       box.textContent = 'Validando...';
@@ -323,18 +400,33 @@
       }
     }
 
+    function limpiarAdmin() {
+      document.getElementById('selActivador').value = '';
+      seleccionarTodasSemanas();
+      ejecutarBusqueda(true);
+    }
+
     function money(n) {
       if (!mostrarMonto) return '—';
       return 'S/ ' + Number(n || 0).toFixed(2);
     }
 
-    function limpiarNombreArchivo(txt) { return String(txt || 'reporte').trim().replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, ''); }
+    function limpiarNombreArchivo(txt) {
+      return String(txt || 'reporte').trim().replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
+    }
 
     function descargarCanvas(canvas, filename) {
       const link = document.createElement('a');
       link.download = filename;
       link.href = canvas.toDataURL('image/png');
       link.click();
+    }
+
+    async function exportarSoloDetalle(idx, etiqueta) {
+      const target = document.getElementById('det-capture-' + idx);
+      if (!target) return;
+      const canvas = await html2canvas(target, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+      descargarCanvas(canvas, `Detalle_${limpiarNombreArchivo(etiqueta)}.png`);
     }
 
     async function exportarSemana(idx, etiquetaRango) {
@@ -439,8 +531,10 @@
       `;
     }
 
-    async function ejecutarBusqueda() {
+    async function ejecutarBusqueda(verTodos = false) {
       const criterio = document.getElementById('inputDni').value.trim();
+      const admin = criterio === ADMIN_CODE;
+      const nombreFiltro = admin ? document.getElementById('selActivador').value : '';
       const fIni = document.getElementById('fechaInicio').value;
       const fFin = document.getElementById('fechaFin').value;
       const btn = document.getElementById('btnBuscar');
@@ -455,6 +549,8 @@
 
       if (!criterio) { err.textContent = 'Ingresa un DNI o código.'; err.style.display = 'block'; return; }
 
+      document.getElementById('adminBar').style.display = admin ? 'flex' : 'none';
+
       if (ctrlBusqueda) ctrlBusqueda.abort();
       ctrlBusqueda = new AbortController();
 
@@ -465,6 +561,9 @@
         const res = await llamarApi({
           action: 'buscar',
           criterio,
+          adminCode: admin ? ADMIN_CODE : '',
+          nombreFiltro,
+          todos: (admin && (verTodos || !nombreFiltro)) ? '1' : '0',
           fechaInicio: fIni,
           fechaFin: fFin,
           semanas: semanasSeleccionadas.join(',')
@@ -476,6 +575,9 @@
         if (res) {
           actualizarBadgeRecargas(res.recargasHasta);
           renderChecksSemanas(res.semanasDisponibles, res.semanasPermitidas);
+          if (admin && Array.isArray(res.activadores)) {
+            poblarListaActivadores(res.activadores);
+          }
         }
 
         if (!res || !res.ok) {
@@ -492,6 +594,7 @@
 
         cont.innerHTML = datosGrupos.map((g, idx) => {
           const t = g.totales;
+          const actLabel = g.activador || nombreActual;
           const optsHtml = (g.opcionesEsquema || []).map(o => {
             const tag = !o.disponible ? ' (No alcanza)' : (o.descuentoUr > 0 ? ' (-90 UR)' : '');
             const montoTxt = mostrarMonto ? ` — ${money(o.subtotal)}` : '';
@@ -525,13 +628,14 @@
 
           const labelDet = `Ver detalle de ventas (${(g.detalle || []).length} registros)`;
           const rangoSafe = String(g.rango).replace(/'/g, '');
+          const actSafe = String(actLabel).replace(/'/g, '');
 
           return `
             <div class="week-card" id="week-card-${idx}">
               <div class="week-header">
-                <div class="week-title">${nombreActual} — ${g.semanaLabel} (${g.rango})</div>
+                <div class="week-title">${actLabel} — ${g.semanaLabel} (${g.rango})</div>
                 <div class="header-actions">
-                  <button class="btn-img no-export" onclick="exportarSemana(${idx}, '${rangoSafe}')">Exportar imagen</button>
+                  <button class="btn-img no-export" onclick="exportarSemana(${idx}, '${rangoSafe}')">Exportar tarjeta PNG</button>
                 </div>
               </div>
 
@@ -569,15 +673,23 @@
 
               <div class="pxq-panel" id="pxq-panel-${idx}"></div>
 
-              <button class="toggle-btn no-export" id="btn-det-${idx}" data-label="${labelDet}" onclick="toggleDetalle(${idx})">+ ${labelDet}</button>
+              <div class="detalle-actions no-export">
+                <button type="button" class="toggle-btn" id="btn-det-${idx}" data-label="${labelDet}" onclick="toggleDetalle(${idx})">+ ${labelDet}</button>
+                <button type="button" class="btn-img-det" onclick="exportarSoloDetalle(${idx}, '${actSafe}_${rangoSafe}')">Exportar solo detalle (PNG)</button>
+              </div>
+
               <div class="detalle-wrap" id="det-${idx}">
-                <table>
-                  <tr>
-                    <th>FECHA</th><th>LOGIN</th><th class="left">PDV</th><th>CLASE</th><th class="left">DISTRITO</th>
-                    <th>HORA I.</th><th>HORA F.</th><th>PP</th><th>PORTA PP</th><th>SS</th><th>OSS</th><th>UR</th>
-                  </tr>
-                  ${filasDet}
-                </table>
+                <div class="detalle-capture" id="det-capture-${idx}">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>FECHA</th><th>LOGIN</th><th class="left">PDV</th><th>CLASE</th><th class="left">DISTRITO</th>
+                        <th>HORA I.</th><th>HORA F.</th><th>PP</th><th>PORTA PP</th><th>SS</th><th>OSS</th><th>UR</th>
+                      </tr>
+                    </thead>
+                    <tbody>${filasDet}</tbody>
+                  </table>
+                </div>
               </div>
             </div>
           `;
