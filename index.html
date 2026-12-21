@@ -139,6 +139,10 @@
       padding: 0 2px 8px 2px; border-bottom: 1px solid #e2e8f0; margin-bottom: 8px;
     }
     .detalle-capture table th { background: #1e293b; color: #fff; }
+    .detalle-capture tfoot td {
+      background: #e2e8f0; color: #0f172a; font-weight: 800;
+      border-top: 2px solid #1e293b; border-bottom: 2px solid #1e293b;
+    }
   </style>
 </head>
 <body>
@@ -627,14 +631,24 @@
             `;
           }).join('');
 
-          const filasDet = (g.detalle || []).map(d => `
+          const detalleLista = g.detalle || [];
+          const totDet = detalleLista.reduce((acc, d) => {
+            acc.pp += Number(d.pp || 0);
+            acc.portaPp += Number(d.portaPp || 0);
+            acc.ss += Number(d.ss || 0);
+            acc.oss += Number(d.oss || 0);
+            acc.ur += Number(d.ur || 0);
+            return acc;
+          }, { pp: 0, portaPp: 0, ss: 0, oss: 0, ur: 0 });
+
+          const filasDet = detalleLista.map(d => `
             <tr>
               <td>${d.fecha}</td><td>${d.login || ''}</td><td class="left">${d.pdv}</td><td>${d.clase}</td><td class="left">${d.distrito}</td>
               <td>${d.horaI}</td><td>${d.horaF}</td><td>${d.pp}</td><td>${d.portaPp}</td><td>${d.ss}</td><td>${d.oss}</td><td>${d.ur}</td>
             </tr>
           `).join('');
 
-          const labelDet = `Ver detalle de ventas (${(g.detalle || []).length} registros)`;
+          const labelDet = `Ver detalle de ventas (${detalleLista.length} registros)`;
           const rangoSafe = String(g.rango).replace(/'/g, '');
           const actSafe = String(actLabel).replace(/'/g, '');
 
@@ -697,6 +711,16 @@
                       </tr>
                     </thead>
                     <tbody>${filasDet}</tbody>
+                    <tfoot>
+                      <tr>
+                        <td colspan="7" class="left">TOTAL (${detalleLista.length} registros)</td>
+                        <td>${totDet.pp}</td>
+                        <td>${totDet.portaPp}</td>
+                        <td>${totDet.ss}</td>
+                        <td>${totDet.oss}</td>
+                        <td>${totDet.ur}</td>
+                      </tr>
+                    </tfoot>
                   </table>
                 </div>
               </div>
