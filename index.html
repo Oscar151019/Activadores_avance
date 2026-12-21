@@ -134,6 +134,10 @@
       background: #fff; padding: 10px; border-radius: 8px;
       border: 1px solid #e2e8f0; overflow-x: auto;
     }
+    .detalle-capture-header {
+      font-size: 13px; font-weight: 700; color: #0f172a;
+      padding: 0 2px 8px 2px; border-bottom: 1px solid #e2e8f0; margin-bottom: 8px;
+    }
     .detalle-capture table th { background: #1e293b; color: #fff; }
   </style>
 </head>
@@ -594,7 +598,11 @@
 
         cont.innerHTML = datosGrupos.map((g, idx) => {
           const t = g.totales;
-          const actLabel = g.activador || nombreActual;
+          const esAdminTitulo = /^ADMIN\b/i.test(String(g.activador || ''));
+          const actLabel = (!esAdminTitulo && g.activador)
+            ? g.activador
+            : (nombreFiltro || 'Activador');
+
           const optsHtml = (g.opcionesEsquema || []).map(o => {
             const tag = !o.disponible ? ' (No alcanza)' : (o.descuentoUr > 0 ? ' (-90 UR)' : '');
             const montoTxt = mostrarMonto ? ` — ${money(o.subtotal)}` : '';
@@ -680,6 +688,7 @@
 
               <div class="detalle-wrap" id="det-${idx}">
                 <div class="detalle-capture" id="det-capture-${idx}">
+                  <div class="detalle-capture-header">${actLabel} — ${g.semanaLabel} (${g.rango})</div>
                   <table>
                     <thead>
                       <tr>
