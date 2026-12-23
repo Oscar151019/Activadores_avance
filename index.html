@@ -37,7 +37,7 @@
 
     .selector-bar { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
     .selector-left { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex: 1; }
-    .selector-left select { max-width: 540px; font-weight: 600; }
+    .selector-left select { max-width: 680px; font-weight: 600; }
     .btn-confirm-esq { padding: 9px 16px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
     .btn-cons { padding: 9px 14px; background: #b45309; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
 
@@ -408,8 +408,12 @@
           const recId = g.esquemaRecomendadoId || 'NONE';
 
           const optsHtml = (g.opcionesEsquema || []).map(o => {
-            const tag = o.esRecomendado ? ' ★ MEJOR' : (!o.disponible ? ' (No alcanza)' : (o.descuentoUr > 0 ? ' (-90 UR)' : ''));
-            const montoTxt = mostrarMonto ? ` — ${money(o.subtotal)}` : '';
+            const faltTxt = (o.faltantes && o.faltantes.length) ? o.faltantes.join(', ') : '';
+            let tag = '';
+            if (o.esRecomendado) tag = ' ★ MEJOR';
+            else if (!o.disponible) tag = ` — Falta: ${faltTxt || 'meta'}`;
+            else if (o.descuentoUr > 0) tag = ' (-90 UR)';
+            const montoTxt = (mostrarMonto && o.disponible) ? ` — ${money(o.subtotal)}` : '';
             return `<option value="${o.id}" ${o.id === recId ? 'selected' : ''} ${!o.disponible && o.id !== 'NONE' ? 'disabled' : ''}>${o.label}${montoTxt}${tag}</option>`;
           }).join('');
 
