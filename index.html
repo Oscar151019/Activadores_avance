@@ -10,104 +10,47 @@
     body { margin: 0; padding: 16px; background: #f4f6f9; color: #1f2937; }
     .container { max-width: 1240px; margin: 0 auto; }
 
-    .search-card {
-      background: #fff; padding: 18px 20px; border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px;
-    }
-    .row-controls {
-      display: grid; grid-template-columns: 1.2fr 1.6fr 0.9fr 0.9fr auto auto;
-      gap: 10px; align-items: end;
-    }
+    .search-card { background: #fff; padding: 18px 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; }
+    .row-controls { display: grid; grid-template-columns: 1.2fr 1.6fr 0.9fr 0.9fr auto auto; gap: 10px; align-items: end; }
     @media (max-width: 980px) { .row-controls { grid-template-columns: 1fr 1fr; } }
     label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; text-transform: uppercase; }
-    input[type="text"], input[type="date"], select {
-      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff;
-    }
-    .nombre-preview {
-      width: 100%; padding: 9px 12px; border: 1px solid #bfdbfe; background: #eff6ff;
-      color: #1e3a8a; border-radius: 8px; font-size: 14px; font-weight: 700; min-height: 40px;
-      display: flex; align-items: center;
-    }
-    .btn-primary {
-      padding: 10px 20px; background: #1d4ed8; color: #fff; border: none; border-radius: 8px;
-      font-size: 14px; font-weight: 700; cursor: pointer; height: 40px;
-    }
-    .btn-primary:hover { background: #1e40af; }
-    .btn-export-all {
-      padding: 10px 14px; background: #0f766e; color: #fff; border: none; border-radius: 8px;
-      font-size: 13.5px; font-weight: 700; cursor: pointer; height: 40px; display: none;
-    }
-    .btn-export-all:hover { background: #115e59; }
+    input[type="text"], input[type="date"], select { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
+    .nombre-preview { width: 100%; padding: 9px 12px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a; border-radius: 8px; font-size: 14px; font-weight: 700; min-height: 40px; display: flex; align-items: center; }
+    .btn-primary { padding: 10px 20px; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; height: 40px; }
+    .btn-export-all { padding: 10px 14px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; height: 40px; display: none; }
 
-    .admin-bar {
-      display: none; margin-top: 14px; padding: 12px; border-radius: 8px;
-      background: #f8fafc; border: 1px dashed #94a3b8;
-      flex-wrap: wrap; gap: 10px; align-items: end;
-    }
-    .admin-badge {
-      background: #0f766e; color: #fff; font-size: 12px; font-weight: 700;
-      padding: 6px 10px; border-radius: 999px; align-self: center;
-    }
-    .btn-sec {
-      padding: 9px 14px; background: #0f766e; color: #fff; border: none;
-      border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; height: 40px;
-    }
-    .btn-dark {
-      padding: 9px 14px; background: #1e293b; color: #fff; border: none;
-      border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; height: 40px;
-    }
+    .admin-bar { display: none; margin-top: 14px; padding: 12px; border-radius: 8px; background: #f8fafc; border: 1px dashed #94a3b8; flex-wrap: wrap; gap: 10px; align-items: end; }
+    .admin-badge { background: #0f766e; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; align-self: center; }
+    .btn-sec { padding: 9px 14px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; height: 40px; }
+    .btn-dark { padding: 9px 14px; background: #1e293b; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; height: 40px; }
 
     .quick-dates { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; font-size: 12.5px; color: #475569; }
-    .chip-date {
-      padding: 5px 11px; border: 1px solid #cbd5e1; background: #f8fafc;
-      border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 600; color: #1e293b;
-      display: inline-flex; align-items: center; gap: 5px;
-    }
-    .chip-date:hover { background: #e2e8f0; }
+    .chip-date { padding: 5px 11px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 600; color: #1e293b; display: inline-flex; align-items: center; gap: 5px; }
     .chip-date.active-week { border-color: #0f766e; background: #ccfbf1; color: #115e59; }
-    .badge-recargas {
-      margin-left: auto; font-weight: 700; color: #0f766e;
-      background: #f0fdfa; border: 1px solid #99f6e4;
-      padding: 5px 12px; border-radius: 999px; font-size: 12px; display: inline-flex; align-items: center;
-    }
+    .badge-recargas { margin-left: auto; font-weight: 700; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; padding: 5px 12px; border-radius: 999px; font-size: 12px; display: inline-flex; align-items: center; }
     .msg-error { background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; display: none; font-weight: 600; }
 
     .week-card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 16px; margin-bottom: 20px; }
-    .week-header {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-      gap: 8px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 14px;
-    }
+    .week-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 14px; }
     .week-title { font-size: 17px; font-weight: 700; color: #0f172a; }
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn-img { padding: 5px 12px; background: #0f766e; color: #fff; border: none; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-    .btn-img:hover { background: #115e59; }
 
-    .selector-bar {
-      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px;
-      padding: 12px 14px; margin-bottom: 14px; display: flex; flex-wrap: wrap;
-      gap: 12px; align-items: center; justify-content: space-between;
-    }
+    .selector-bar { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
     .selector-left { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex: 1; }
-    .selector-left select { max-width: 520px; font-weight: 600; }
-    .btn-confirm-esq {
-      padding: 9px 16px; background: #0f766e; color: #fff; border: none; border-radius: 8px;
-      font-size: 13.5px; font-weight: 700; cursor: pointer;
-    }
-    .btn-confirm-esq:hover { background: #115e59; }
+    .selector-left select { max-width: 540px; font-weight: 600; }
+    .btn-confirm-esq { padding: 9px 16px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .btn-cons { padding: 9px 14px; background: #b45309; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
 
+    .cons-box { display: none; background: #fffbeb; border: 1px solid #f59e0b; color: #78350f; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; }
     .grid-top { display: grid; grid-template-columns: 1fr 1.8fr; gap: 14px; margin-bottom: 14px; }
     @media (max-width: 900px) { .grid-top { grid-template-columns: 1fr; } }
-
     .pxq-panel { display: none; margin-bottom: 14px; }
     .grid-pxq { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; }
     .grid-pxq.solo { grid-template-columns: 1fr; }
     @media (max-width: 900px) { .grid-pxq { grid-template-columns: 1fr; } }
 
     .mini-box { border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
-    .mini-box h4 {
-      margin: 0; padding: 8px 12px; font-size: 13px; text-transform: uppercase;
-      letter-spacing: 0.4px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; color: #334155;
-    }
+    .mini-box h4 { margin: 0; padding: 8px 12px; font-size: 13px; text-transform: uppercase; background: #f8fafc; border-bottom: 1px solid #e2e8f0; color: #334155; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; white-space: nowrap; }
     th { background: #f8fafc; color: #475569; font-weight: 600; }
@@ -115,34 +58,17 @@
     .ok { color: #15803d; font-weight: 700; }
     .warn { color: #b45309; font-weight: 700; }
     .no { color: #94a3b8; font-weight: 600; }
-    .total-row td { background: #f1f5f9; font-weight: 700; border-top: 2px solid #cbd5e1; color: #0f172a; }
+    .total-row td { background: #f1f5f9; font-weight: 700; border-top: 2px solid #cbd5e1; }
     .grand-total td { background: #dbeafe; font-weight: 800; border-top: 2px solid #1d4ed8; color: #1e3a8a; font-size: 13.5px; }
 
     .detalle-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
-    .toggle-btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
-      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px;
-      font-size: 13px; font-weight: 600; color: #1e293b; cursor: pointer;
-    }
-    .toggle-btn:hover { background: #e2e8f0; }
-    .btn-img-det {
-      padding: 7px 13px; background: #0f766e; color: #fff; border: none;
-      border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
+    .toggle-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; font-weight: 600; color: #1e293b; cursor: pointer; }
+    .btn-img-det { padding: 7px 13px; background: #0f766e; color: #fff; border: none; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .detalle-wrap { display: none; margin-top: 10px; }
-    .detalle-capture {
-      background: #fff; padding: 10px; border-radius: 8px;
-      border: 1px solid #e2e8f0; overflow-x: auto;
-    }
-    .detalle-capture-header {
-      font-size: 13px; font-weight: 700; color: #0f172a;
-      padding: 0 2px 8px 2px; border-bottom: 1px solid #e2e8f0; margin-bottom: 8px;
-    }
+    .detalle-capture { background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; overflow-x: auto; }
+    .detalle-capture-header { font-size: 13px; font-weight: 700; color: #0f172a; padding: 0 2px 8px 2px; border-bottom: 1px solid #e2e8f0; margin-bottom: 8px; }
     .detalle-capture table th { background: #1e293b; color: #fff; }
-    .detalle-capture tfoot td {
-      background: #e2e8f0; color: #0f172a; font-weight: 800;
-      border-top: 2px solid #1e293b; border-bottom: 2px solid #1e293b;
-    }
+    .detalle-capture tfoot td { background: #e2e8f0; color: #0f172a; font-weight: 800; border-top: 2px solid #1e293b; border-bottom: 2px solid #1e293b; }
   </style>
 </head>
 <body>
@@ -157,47 +83,30 @@
           <label>Nombre asociado</label>
           <div class="nombre-preview" id="nombrePreview">Escribe un DNI o código...</div>
         </div>
-        <div>
-          <label for="fechaInicio">2. Desde</label>
-          <input type="date" id="fechaInicio" value="2026-11-30" />
-        </div>
-        <div>
-          <label for="fechaFin">Hasta</label>
-          <input type="date" id="fechaFin" value="2026-12-06" />
-        </div>
-        <div>
-          <button class="btn-primary" onclick="ejecutarBusqueda(false)" id="btnBuscar">Buscar</button>
-        </div>
-        <div>
-          <button class="btn-export-all" onclick="exportarTodo()" id="btnExportAll">Exportar PNG</button>
-        </div>
+        <div><label for="fechaInicio">2. Desde</label><input type="date" id="fechaInicio" value="2026-11-30" /></div>
+        <div><label for="fechaFin">Hasta</label><input type="date" id="fechaFin" value="2026-12-06" /></div>
+        <div><button class="btn-primary" onclick="ejecutarBusqueda(false)" id="btnBuscar">Buscar</button></div>
+        <div><button class="btn-export-all" onclick="exportarTodo()" id="btnExportAll">Exportar PNG</button></div>
       </div>
 
       <div class="admin-bar" id="adminBar">
         <span class="admin-badge">MODO ADMIN</span>
         <div style="min-width:260px;flex:1;">
           <label for="selActivador">Buscar activador por nombre</label>
-          <select id="selActivador" onchange="ejecutarBusqueda(false)">
-            <option value="">Selecciona un activador...</option>
-          </select>
+          <select id="selActivador" onchange="ejecutarBusqueda(false)"><option value="">Selecciona un activador...</option></select>
         </div>
         <button type="button" class="btn-sec" onclick="ejecutarBusqueda(true)">Ver a todos</button>
         <button type="button" class="btn-dark" onclick="limpiarAdmin()">Limpiar</button>
       </div>
 
       <div class="quick-dates" id="quickDatesBar">
-        <details id="menuMesesSemanas" open style="position:relative;">
-          <summary class="chip-date" style="list-style:none;font-weight:700;">
-            Meses / Semanas (1, varias o todas)
-          </summary>
+        <details id="menuMesesSemanas" open>
+          <summary class="chip-date" style="list-style:none;font-weight:700;">Meses / Semanas (1, varias o todas)</summary>
           <div id="panelMesesSemanas" style="margin-top:8px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;display:flex;flex-direction:column;gap:8px;min-width:320px;">
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <button type="button" class="chip-date active-week" id="btnSemTodas" onclick="seleccionarTodasSemanas()">Todas</button>
-            </div>
+            <button type="button" class="chip-date active-week" id="btnSemTodas" onclick="seleccionarTodasSemanas()">Todas</button>
             <div id="gruposMesesCont" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
         </details>
-
         <span id="badgeRecargasHasta" class="badge-recargas">Recargas hasta: sin configurar</span>
       </div>
     </div>
@@ -210,32 +119,17 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbwcUDq7Lnyfy1C1q4qzKDHyrSei-ZzUFoaO0vVwmpvy4FX7-_H2pO2koFp4PAkVG4opMg/exec';
     const ADMIN_CODE = '20514164909';
 
-    let nombreActual = 'Activador';
-    let mostrarMonto = true;
-    let datosGrupos = [];
-    let semanasSeleccionadas = [];
-    let mapaSemanasPorNum = {};
-    let timerValidacion = null;
-    let ctrlNombre = null;
-    let ctrlBusqueda = null;
+    let nombreActual = 'Activador', mostrarMonto = true, datosGrupos = [];
+    let semanasSeleccionadas = [], mapaSemanasPorNum = {};
+    let timerValidacion = null, ctrlNombre = null, ctrlBusqueda = null;
 
-    function esAdminInput() {
-      return document.getElementById('inputDni').value.trim() === ADMIN_CODE;
-    }
-
-    function programarValidacionNombre() {
-      clearTimeout(timerValidacion);
-      timerValidacion = setTimeout(validarNombre, 350);
-    }
+    function esAdminInput() { return document.getElementById('inputDni').value.trim() === ADMIN_CODE; }
+    function programarValidacionNombre() { clearTimeout(timerValidacion); timerValidacion = setTimeout(validarNombre, 350); }
 
     async function llamarApi(params, signal) {
       const qs = new URLSearchParams(params);
       qs.set('_t', String(Date.now()));
-      const res = await fetch(`${API_URL}?${qs.toString()}`, {
-        method: 'GET',
-        cache: 'no-store',
-        signal
-      });
+      const res = await fetch(`${API_URL}?${qs.toString()}`, { method: 'GET', cache: 'no-store', signal });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
     }
@@ -244,106 +138,66 @@
       const sel = document.getElementById('selActivador');
       if (!sel || !Array.isArray(lista)) return;
       const prev = sel.value;
-      sel.innerHTML =
-        `<option value="">Selecciona un activador...</option>` +
-        lista.map(n => `<option value="${n.replace(/"/g, '&quot;')}">${n}</option>`).join('');
+      sel.innerHTML = `<option value="">Selecciona un activador...</option>` + lista.map(n => `<option value="${n.replace(/"/g, '&quot;')}">${n}</option>`).join('');
       if (lista.includes(prev)) sel.value = prev;
     }
 
     function actualizarBadgeRecargas(iso) {
       const el = document.getElementById('badgeRecargasHasta');
       if (!el) return;
-      if (!iso) {
-        el.textContent = 'Recargas hasta: sin configurar';
-        return;
-      }
-      const partes = String(iso).split('-');
-      if (partes.length === 3) {
-        el.textContent = `Recargas hasta: ${partes[2]}/${partes[1]}/${partes[0].slice(-2)}`;
-      } else {
-        el.textContent = `Recargas hasta: ${iso}`;
-      }
+      if (!iso) { el.textContent = 'Recargas hasta: sin configurar'; return; }
+      const p = String(iso).split('-');
+      el.textContent = p.length === 3 ? `Recargas hasta: ${p[2]}/${p[1]}/${p[0].slice(-2)}` : `Recargas hasta: ${iso}`;
     }
 
     function obtenerNombreMesDesdeIso(iso) {
-      const meses = [
-        'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
-        'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
-      ];
+      const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
       const m = parseInt(String(iso || '').split('-')[1], 10);
       return (m >= 1 && m <= 12) ? meses[m - 1] : 'Otras fechas';
     }
 
     function sincronizarFechasConSemanas() {
-      const iniInput = document.getElementById('fechaInicio');
-      const finInput = document.getElementById('fechaFin');
-      if (semanasSeleccionadas.length === 0) {
-        iniInput.value = '';
-        finInput.value = '';
-        return;
-      }
-      const rangos = semanasSeleccionadas
-        .map(n => mapaSemanasPorNum[n])
-        .filter(r => r && r.desde && r.hasta);
+      const ini = document.getElementById('fechaInicio'), fin = document.getElementById('fechaFin');
+      if (!semanasSeleccionadas.length) { ini.value = ''; fin.value = ''; return; }
+      const rangos = semanasSeleccionadas.map(n => mapaSemanasPorNum[n]).filter(r => r && r.desde && r.hasta);
       if (rangos.length) {
-        iniInput.value = rangos.map(r => r.desde).sort()[0];
-        finInput.value = rangos.map(r => r.hasta).sort().slice(-1)[0];
+        ini.value = rangos.map(r => r.desde).sort()[0];
+        fin.value = rangos.map(r => r.hasta).sort().slice(-1)[0];
       }
     }
 
     function renderChecksSemanas(semanas, permitidas) {
       const cont = document.getElementById('gruposMesesCont');
       if (!cont || !Array.isArray(semanas)) return;
-      const setPermitidas = new Set((permitidas || []).map(String));
+      const setPerm = new Set((permitidas || []).map(String));
       mapaSemanasPorNum = {};
-
-      const visibles = setPermitidas.size > 0
-        ? semanas.filter(s => setPermitidas.has(String(s.numero || (s.orden + 10))))
-        : semanas;
-
+      const visibles = setPerm.size ? semanas.filter(s => setPerm.has(String(s.numero || (s.orden + 10)))) : semanas;
       const porMes = {};
       visibles.forEach(s => {
         const num = String(s.numero || (s.orden + 10));
         mapaSemanasPorNum[num] = { desde: s.desde || '', hasta: s.hasta || '' };
         const refIso = s.hasta || s.desde || '';
         const mesLabel = `${obtenerNombreMesDesdeIso(refIso)} ${String(refIso).slice(0, 4)}`.trim();
-        if (!porMes[mesLabel]) porMes[mesLabel] = [];
-        porMes[mesLabel].push(s);
+        (porMes[mesLabel] = porMes[mesLabel] || []).push(s);
       });
-
-      cont.innerHTML = Object.entries(porMes).map(([mes, lista]) => {
-        const checks = lista.map(s => {
-          const num = String(s.numero || (s.orden + 10));
-          const checked = semanasSeleccionadas.includes(num) ? 'checked' : '';
-          return `
-            <label class="chip-date" title="${s.label || ''}">
-              <input type="checkbox" value="${num}" ${checked} onchange="toggleSemanaMulti(this)" />
-              Sem ${num}
-            </label>
-          `;
-        }).join('');
-
-        return `
-          <details open style="border-top:1px solid #e2e8f0;padding-top:6px;">
-            <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:6px;">
-              Mes: ${mes}
-            </summary>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;">${checks}</div>
-          </details>
-        `;
-      }).join('');
-
+      cont.innerHTML = Object.entries(porMes).map(([mes, lista]) => `
+        <details open style="border-top:1px solid #e2e8f0;padding-top:6px;">
+          <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:6px;">Mes: ${mes}</summary>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">${lista.map(s => {
+            const num = String(s.numero || (s.orden + 10));
+            return `<label class="chip-date" title="${s.label || ''}"><input type="checkbox" value="${num}" ${semanasSeleccionadas.includes(num) ? 'checked' : ''} onchange="toggleSemanaMulti(this)" /> Sem ${num}</label>`;
+          }).join('')}</div>
+        </details>
+      `).join('');
       sincronizarFechasConSemanas();
     }
 
     function toggleSemanaMulti(chk) {
       const val = String(chk.value);
-      if (chk.checked) {
-        if (!semanasSeleccionadas.includes(val)) semanasSeleccionadas.push(val);
-      } else {
-        semanasSeleccionadas = semanasSeleccionadas.filter(x => x !== val);
-      }
-      document.getElementById('btnSemTodas').classList.toggle('active-week', semanasSeleccionadas.length === 0);
+      semanasSeleccionadas = chk.checked
+        ? Array.from(new Set([...semanasSeleccionadas, val]))
+        : semanasSeleccionadas.filter(x => x !== val);
+      document.getElementById('btnSemTodas').classList.toggle('active-week', !semanasSeleccionadas.length);
       sincronizarFechasConSemanas();
     }
 
@@ -359,16 +213,11 @@
       const admin = esAdminInput();
       document.getElementById('adminBar').style.display = admin ? 'flex' : 'none';
       try {
-        const res = await llamarApi({
-          action: 'semanas',
-          adminCode: admin ? ADMIN_CODE : ''
-        });
+        const res = await llamarApi({ action: 'semanas', adminCode: admin ? ADMIN_CODE : '' });
         if (!res || !res.ok) return;
         actualizarBadgeRecargas(res.recargasHasta);
         renderChecksSemanas(res.semanas, res.semanasPermitidas);
-        if (admin && Array.isArray(res.activadores)) {
-          poblarListaActivadores(res.activadores);
-        }
+        if (admin && Array.isArray(res.activadores)) poblarListaActivadores(res.activadores);
       } catch (e) {}
     }
 
@@ -376,59 +225,23 @@
       const val = document.getElementById('inputDni').value.trim();
       const box = document.getElementById('nombrePreview');
       const adminBar = document.getElementById('adminBar');
-
-      if (!val) {
-        adminBar.style.display = 'none';
-        box.textContent = 'Escribe un DNI o código...';
-        return;
-      }
-
-      if (val === ADMIN_CODE) {
-        adminBar.style.display = 'flex';
-        nombreActual = 'ADMIN — Peru Best Deals S.A.C.';
-        box.textContent = nombreActual;
-        cargarConfigInicial();
-        return;
-      }
-
+      if (!val) { adminBar.style.display = 'none'; box.textContent = 'Escribe un DNI o código...'; return; }
+      if (val === ADMIN_CODE) { adminBar.style.display = 'flex'; nombreActual = 'ADMIN — Peru Best Deals S.A.C.'; box.textContent = nombreActual; cargarConfigInicial(); return; }
       adminBar.style.display = 'none';
       if (ctrlNombre) ctrlNombre.abort();
       ctrlNombre = new AbortController();
       box.textContent = 'Validando...';
       try {
         const res = await llamarApi({ action: 'nombre', criterio: val }, ctrlNombre.signal);
-        if (res && res.ok && res.nombre) {
-          nombreActual = res.nombre;
-          box.textContent = res.nombre;
-        } else {
-          box.textContent = (res && res.mensaje) ? res.mensaje : 'No encontrado';
-        }
-      } catch (e) {
-        if (e.name !== 'AbortError') box.textContent = 'No se pudo validar';
-      }
+        nombreActual = (res && res.ok && res.nombre) ? res.nombre : ((res && res.mensaje) || 'No encontrado');
+        box.textContent = nombreActual;
+      } catch (e) { if (e.name !== 'AbortError') box.textContent = 'No se pudo validar'; }
     }
 
-    function limpiarAdmin() {
-      document.getElementById('selActivador').value = '';
-      seleccionarTodasSemanas();
-      ejecutarBusqueda(true);
-    }
-
-    function money(n) {
-      if (!mostrarMonto) return '—';
-      return 'S/ ' + Number(n || 0).toFixed(2);
-    }
-
-    function limpiarNombreArchivo(txt) {
-      return String(txt || 'reporte').trim().replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
-    }
-
-    function descargarCanvas(canvas, filename) {
-      const link = document.createElement('a');
-      link.download = filename;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    }
+    function limpiarAdmin() { document.getElementById('selActivador').value = ''; seleccionarTodasSemanas(); ejecutarBusqueda(true); }
+    function money(n) { return !mostrarMonto ? '—' : 'S/ ' + Number(n || 0).toFixed(2); }
+    function limpiarNombreArchivo(txt) { return String(txt || 'reporte').trim().replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, ''); }
+    function descargarCanvas(canvas, filename) { const a = document.createElement('a'); a.download = filename; a.href = canvas.toDataURL('image/png'); a.click(); }
 
     async function exportarSoloDetalle(idx, etiqueta) {
       const target = document.getElementById('det-capture-' + idx);
@@ -441,69 +254,81 @@
       const card = document.getElementById('week-card-' + idx);
       if (!card) return;
       const btns = card.querySelectorAll('.no-export');
-      btns.forEach(b => b.style.visibility = 'hidden');
+      btns.forEach(b => (b.style.visibility = 'hidden'));
       try {
         const canvas = await html2canvas(card, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
         descargarCanvas(canvas, `${limpiarNombreArchivo(nombreActual)}_${limpiarNombreArchivo(etiquetaRango)}.png`);
-      } finally { btns.forEach(b => b.style.visibility = 'visible'); }
+      } finally { btns.forEach(b => (b.style.visibility = 'visible')); }
     }
 
     async function exportarTodo() {
       const zona = document.getElementById('zonaCaptura');
-      const resultados = document.getElementById('resultados');
-      if (!resultados || !resultados.innerHTML.trim()) return;
+      if (!document.getElementById('resultados').innerHTML.trim()) return;
       const btns = zona.querySelectorAll('.no-export');
-      btns.forEach(b => b.style.visibility = 'hidden');
+      btns.forEach(b => (b.style.visibility = 'hidden'));
       try {
         const canvas = await html2canvas(zona, { scale: 2, backgroundColor: '#f4f6f9', useCORS: true });
         descargarCanvas(canvas, `${limpiarNombreArchivo(nombreActual)}_Resumen.png`);
-      } finally { btns.forEach(b => b.style.visibility = 'visible'); }
+      } finally { btns.forEach(b => (b.style.visibility = 'visible')); }
     }
 
     function toggleDetalle(idx) {
-      const wrap = document.getElementById('det-' + idx);
-      const btn = document.getElementById('btn-det-' + idx);
+      const wrap = document.getElementById('det-' + idx), btn = document.getElementById('btn-det-' + idx);
       if (!wrap) return;
       const abierto = wrap.style.display === 'block';
       wrap.style.display = abierto ? 'none' : 'block';
       btn.textContent = (abierto ? '+ ' : '− ') + btn.getAttribute('data-label');
     }
 
+    function mostrarConsideracion(idx) {
+      const g = datosGrupos[idx];
+      if (!g) return;
+      const sel = document.getElementById('sel-esq-' + idx);
+      const op = (g.opcionesEsquema || []).find(o => o.id === sel.value) || (g.opcionesEsquema || [])[0];
+      const box = document.getElementById('cons-' + idx);
+      if (!box || !op) return;
+
+      const t = g.totales || {};
+      const faltantes = op.faltantes || [];
+      const estadoTxt = faltantes.length
+        ? `Faltó para cumplir: <strong>${faltantes.join(' · ')}</strong>.`
+        : 'Cumple todos los requisitos del esquema seleccionado.';
+      const urTxt = op.descuentoUr > 0 ? ' Se aplicó descuento de <strong>S/ 90.00</strong> por UR.' : '';
+      const bonoTxt = op.bonoExtraTurnos > 0 ? ` Bono turnos 7–12: <strong>${money(op.bonoExtraTurnos)}</strong> (${op.bloquesExtra} bloque(s)).` : '';
+
+      box.innerHTML = `<strong>Consideración (${op.nombre}):</strong> Turnos registrados: <strong>${t.turnos || 0}</strong>. ${estadoTxt}${urTxt}${bonoTxt}`;
+      box.style.display = 'block';
+    }
+
     function calcularPxqDiferencia(diff) {
       let tarifaPp = 0;
       if (diff.pp >= 7) tarifaPp = 5.0;
       else if (diff.pp === 5 || diff.pp === 6) tarifaPp = 4.5;
-
-      const ssRestantes = Math.max(0, diff.ss);
-      const ossRestantes = Math.max(0, diff.oss);
-      const ssNetas = Math.max(0, ssRestantes - ossRestantes);
-
-      const pagoPp = diff.pp * tarifaPp;
-      const pagoPorta = diff.portaPp * 6.0;
-      const pagoSs = ssNetas * 8.0;
-      const pagoOss = ossRestantes * 15.0;
-      const subtotal = pagoPp + pagoPorta + pagoSs + pagoOss;
-      return { tarifaPp, ssRestantes, ossRestantes, ssNetas, pagoPp, pagoPorta, pagoSs, pagoOss, subtotal };
+      const ssNetas = Math.max(0, diff.ss - diff.oss);
+      return {
+        tarifaPp, ssNetas,
+        pagoPp: diff.pp * tarifaPp,
+        pagoPorta: diff.portaPp * 6.0,
+        pagoSs: ssNetas * 8.0,
+        pagoOss: diff.oss * 15.0,
+        subtotal: diff.pp * tarifaPp + diff.portaPp * 6.0 + ssNetas * 8.0 + diff.oss * 15.0
+      };
     }
 
     function aplicarEsquema(idx) {
       const g = datosGrupos[idx];
       if (!g) return;
       const sel = document.getElementById('sel-esq-' + idx);
-      const op = g.opcionesEsquema.find(o => o.id === sel.value) || g.opcionesEsquema[0];
-
-      const t = g.totales;
-      const c = op.consumo;
+      const op = (g.opcionesEsquema || []).find(o => o.id === sel.value) || (g.opcionesEsquema || [])[0];
+      const t = g.totales, c = op.consumo;
       const diff = {
         pp: Math.max(0, t.pp - c.pp),
         portaPp: Math.max(0, t.portaPp - c.portaPp),
         ss: Math.max(0, t.ss - c.ss),
-        oss: Math.max(0, t.oss - c.oss),
-        ur: Math.max(0, t.ur - c.ur)
+        oss: Math.max(0, t.oss - c.oss)
       };
-
       const pxq = calcularPxqDiferencia(diff);
-      const subEsq = op.subtotal;
+      const subEsq = op.subtotalEsquema ?? op.subtotal ?? 0;
       const subPxq = pxq.subtotal;
       const totalFinal = subEsq + subPxq;
 
@@ -513,8 +338,8 @@
           <table>
             <tr><th class="left">Rubro</th><th>Detalle</th><th>Monto</th></tr>
             <tr><td class="left">Subtotal Esquema</td><td>${op.nombre} (${op.formulaTxt})</td><td><strong>${money(subEsq)}</strong></td></tr>
-            <tr><td class="left">Subtotal PXQ</td><td>Diferencia restante</td><td><strong>${money(subPxq)}</strong></td></tr>
-            <tr class="grand-total"><td class="left" colspan="2">TOTAL A PAGAR (ESQUEMA + PXQ)</td><td>${money(totalFinal)}</td></tr>
+            <tr><td class="left">Subtotal PXQ</td><td>Resto a PXQ</td><td><strong>${money(subPxq)}</strong></td></tr>
+            <tr class="grand-total"><td class="left" colspan="2">TOTAL A PAGAR</td><td>${money(totalFinal)}</td></tr>
           </table>
         </div>
       ` : '';
@@ -529,8 +354,8 @@
               <tr><th class="left">Concepto</th><th>Total</th><th>Esquema</th><th>Diferencia</th><th>Tarifa</th><th>Subtotal</th></tr>
               <tr><td class="left">PP</td><td>${t.pp}</td><td>${c.pp}</td><td><strong>${diff.pp}</strong></td><td>${money(pxq.tarifaPp)}</td><td>${money(pxq.pagoPp)}</td></tr>
               <tr><td class="left">Porta PP</td><td>${t.portaPp}</td><td>${c.portaPp}</td><td><strong>${diff.portaPp}</strong></td><td>${money(6)}</td><td>${money(pxq.pagoPorta)}</td></tr>
-              <tr><td class="left">SS netas (${pxq.ssRestantes} - ${pxq.ossRestantes})</td><td>${t.ss}</td><td>${c.ss}</td><td><strong>${pxq.ssNetas}</strong></td><td>${money(8)}</td><td>${money(pxq.pagoSs)}</td></tr>
-              <tr><td class="left">OSS</td><td>${t.oss}</td><td>${c.oss}</td><td><strong>${pxq.ossRestantes}</strong></td><td>${money(15)}</td><td>${money(pxq.pagoOss)}</td></tr>
+              <tr><td class="left">SS netas</td><td>${t.ss}</td><td>${c.ss}</td><td><strong>${pxq.ssNetas}</strong></td><td>${money(8)}</td><td>${money(pxq.pagoSs)}</td></tr>
+              <tr><td class="left">OSS</td><td>${t.oss}</td><td>${c.oss}</td><td><strong>${diff.oss}</strong></td><td>${money(15)}</td><td>${money(pxq.pagoOss)}</td></tr>
               <tr class="total-row"><td class="left" colspan="5">Subtotal PXQ</td><td>${money(subPxq)}</td></tr>
             </table>
           </div>
@@ -543,56 +368,32 @@
       const criterio = document.getElementById('inputDni').value.trim();
       const admin = criterio === ADMIN_CODE;
       const nombreFiltro = admin ? document.getElementById('selActivador').value : '';
-      const fIni = document.getElementById('fechaInicio').value;
-      const fFin = document.getElementById('fechaFin').value;
-      const btn = document.getElementById('btnBuscar');
-      const btnAll = document.getElementById('btnExportAll');
-      const err = document.getElementById('msgError');
-      const cont = document.getElementById('resultados');
+      const fIni = document.getElementById('fechaInicio').value, fFin = document.getElementById('fechaFin').value;
+      const btn = document.getElementById('btnBuscar'), btnAll = document.getElementById('btnExportAll');
+      const err = document.getElementById('msgError'), cont = document.getElementById('resultados');
 
-      err.style.display = 'none';
-      btnAll.style.display = 'none';
-      cont.innerHTML = '';
-      datosGrupos = [];
-
+      err.style.display = 'none'; btnAll.style.display = 'none'; cont.innerHTML = ''; datosGrupos = [];
       if (!criterio) { err.textContent = 'Ingresa un DNI o código.'; err.style.display = 'block'; return; }
-
       document.getElementById('adminBar').style.display = admin ? 'flex' : 'none';
 
       if (ctrlBusqueda) ctrlBusqueda.abort();
       ctrlBusqueda = new AbortController();
-
-      btn.disabled = true;
-      btn.textContent = 'Buscando...';
+      btn.disabled = true; btn.textContent = 'Buscando...';
 
       try {
         const res = await llamarApi({
-          action: 'buscar',
-          criterio,
-          adminCode: admin ? ADMIN_CODE : '',
-          nombreFiltro,
-          todos: (admin && (verTodos || !nombreFiltro)) ? '1' : '0',
-          fechaInicio: fIni,
-          fechaFin: fFin,
-          semanas: semanasSeleccionadas.join(',')
+          action: 'buscar', criterio, adminCode: admin ? ADMIN_CODE : '',
+          nombreFiltro, todos: (admin && (verTodos || !nombreFiltro)) ? '1' : '0',
+          fechaInicio: fIni, fechaFin: fFin, semanas: semanasSeleccionadas.join(',')
         }, ctrlBusqueda.signal);
 
-        btn.disabled = false;
-        btn.textContent = 'Buscar';
-
+        btn.disabled = false; btn.textContent = 'Buscar';
         if (res) {
           actualizarBadgeRecargas(res.recargasHasta);
           renderChecksSemanas(res.semanasDisponibles, res.semanasPermitidas);
-          if (admin && Array.isArray(res.activadores)) {
-            poblarListaActivadores(res.activadores);
-          }
+          if (admin && Array.isArray(res.activadores)) poblarListaActivadores(res.activadores);
         }
-
-        if (!res || !res.ok) {
-          err.textContent = (res && res.mensaje) ? res.mensaje : 'No se encontraron datos.';
-          err.style.display = 'block';
-          return;
-        }
+        if (!res || !res.ok) { err.textContent = (res && res.mensaje) || 'No se encontraron datos.'; err.style.display = 'block'; return; }
 
         nombreActual = res.nombre || criterio;
         mostrarMonto = (res.mostrarMonto !== false);
@@ -603,49 +404,30 @@
         cont.innerHTML = datosGrupos.map((g, idx) => {
           const t = g.totales;
           const esAdminTitulo = /^ADMIN\b/i.test(String(g.activador || ''));
-          const actLabel = (!esAdminTitulo && g.activador)
-            ? g.activador
-            : (nombreFiltro || 'Activador');
+          const actLabel = (!esAdminTitulo && g.activador) ? g.activador : (nombreFiltro || 'Activador');
+          const recId = g.esquemaRecomendadoId || 'NONE';
 
           const optsHtml = (g.opcionesEsquema || []).map(o => {
-            const tag = !o.disponible ? ' (No alcanza)' : (o.descuentoUr > 0 ? ' (-90 UR)' : '');
+            const tag = o.esRecomendado ? ' ★ MEJOR' : (!o.disponible ? ' (No alcanza)' : (o.descuentoUr > 0 ? ' (-90 UR)' : ''));
             const montoTxt = mostrarMonto ? ` — ${money(o.subtotal)}` : '';
-            return `<option value="${o.id}" ${!o.disponible ? 'disabled' : ''}>${o.label}${montoTxt}${tag}</option>`;
+            return `<option value="${o.id}" ${o.id === recId ? 'selected' : ''} ${!o.disponible && o.id !== 'NONE' ? 'disabled' : ''}>${o.label}${montoTxt}${tag}</option>`;
           }).join('');
 
-          const filasEsq = (g.opcionesEsquema || []).filter(o => o.id !== 'NONE').map(o => {
-            let estado = '<span class="no">No alcanza</span>';
-            if (o.cumpleTodo) estado = '<span class="ok">Cumple</span>';
-            else if (o.cumpleVentas) estado = '<span class="warn">Falta UR (-90)</span>';
-            return `
-              <tr>
-                <td class="left"><strong>${o.nombre}</strong></td>
-                <td>${o.meta.pp}</td>
-                <td>${o.meta.portaPp}</td>
-                <td>${o.meta.ss}</td>
-                <td>${o.meta.oss}</td>
-                <td>${o.meta.ur}</td>
-                <td>${estado}</td>
-                <td><strong>${money(o.subtotal)}</strong></td>
-              </tr>
-            `;
+          const basesVisibles = (g.opcionesEsquema || []).filter(o => o.id.endsWith('_K1'));
+          const filasEsq = basesVisibles.map(o => {
+            const estado = o.cumpleTodo ? '<span class="ok">Cumple</span>' : (o.cumpleVentas ? '<span class="warn">Falta UR (-90)</span>' : '<span class="no">No alcanza</span>');
+            return `<tr><td class="left"><strong>${o.nombre}</strong></td><td>${o.meta.pp}</td><td>${o.meta.portaPp}</td><td>${o.meta.ss}</td><td>${o.meta.oss}</td><td>${o.meta.ur}</td><td>${estado}</td><td><strong>${money(o.subtotal)}</strong></td></tr>`;
           }).join('');
 
           const detalleLista = g.detalle || [];
           const totDet = detalleLista.reduce((acc, d) => {
-            acc.pp += Number(d.pp || 0);
-            acc.portaPp += Number(d.portaPp || 0);
-            acc.ss += Number(d.ss || 0);
-            acc.oss += Number(d.oss || 0);
-            acc.ur += Number(d.ur || 0);
+            acc.pp += Number(d.pp || 0); acc.portaPp += Number(d.portaPp || 0);
+            acc.ss += Number(d.ss || 0); acc.oss += Number(d.oss || 0); acc.ur += Number(d.ur || 0);
             return acc;
           }, { pp: 0, portaPp: 0, ss: 0, oss: 0, ur: 0 });
 
           const filasDet = detalleLista.map(d => `
-            <tr>
-              <td>${d.fecha}</td><td>${d.login || ''}</td><td class="left">${d.pdv}</td><td>${d.clase}</td><td class="left">${d.distrito}</td>
-              <td>${d.horaI}</td><td>${d.horaF}</td><td>${d.pp}</td><td>${d.portaPp}</td><td>${d.ss}</td><td>${d.oss}</td><td>${d.ur}</td>
-            </tr>
+            <tr><td>${d.fecha}</td><td>${d.login || ''}</td><td class="left">${d.pdv}</td><td>${d.clase}</td><td class="left">${d.distrito}</td><td>${d.horaI}</td><td>${d.horaF}</td><td>${d.pp}</td><td>${d.portaPp}</td><td>${d.ss}</td><td>${d.oss}</td><td>${d.ur}</td></tr>
           `).join('');
 
           const labelDet = `Ver detalle de ventas (${detalleLista.length} registros)`;
@@ -655,17 +437,15 @@
           return `
             <div class="week-card" id="week-card-${idx}">
               <div class="week-header">
-                <div class="week-title">${actLabel} — ${g.semanaLabel} (${g.rango})</div>
-                <div class="header-actions">
-                  <button class="btn-img no-export" onclick="exportarSemana(${idx}, '${rangoSafe}')">Exportar tarjeta PNG</button>
-                </div>
+                <div class="week-title">${actLabel} — ${g.semanaLabel} (${g.rango}) · Turnos: ${t.turnos || 0}</div>
+                <div class="header-actions"><button class="btn-img no-export" onclick="exportarSemana(${idx}, '${rangoSafe}')">Exportar tarjeta PNG</button></div>
               </div>
-
               <div class="grid-top">
                 <div class="mini-box">
                   <h4>Resumen de Ventas</h4>
                   <table>
                     <tr><th class="left">Indicador</th><th>Total</th></tr>
+                    <tr><td class="left">Turnos</td><td><strong>${t.turnos || 0}</strong></td></tr>
                     <tr><td class="left">PP</td><td><strong>${t.pp}</strong></td></tr>
                     <tr><td class="left">Porta PP</td><td><strong>${t.portaPp}</strong></td></tr>
                     <tr><td class="left">SS (total)</td><td><strong>${t.ss}</strong></td></tr>
@@ -673,66 +453,49 @@
                     <tr><td class="left">UR</td><td><strong>${t.ur}</strong></td></tr>
                   </table>
                 </div>
-
                 <div class="mini-box">
-                  <h4>Esquemas Disponibles (Base S/ 450.00)</h4>
+                  <h4>Esquemas Base (S/ 450.00 · Múltiplos habilitados)</h4>
                   <table>
-                    <tr>
-                      <th class="left">Esquema</th><th>PP</th><th>Porta</th><th>SS</th><th>OSS</th><th>UR</th><th>Estado</th><th>Subtotal</th>
-                    </tr>
+                    <tr><th class="left">Esquema</th><th>PP</th><th>Porta</th><th>SS</th><th>OSS</th><th>UR</th><th>Estado</th><th>Subtotal</th></tr>
                     ${filasEsq}
                   </table>
                 </div>
               </div>
-
               <div class="selector-bar no-export">
                 <div class="selector-left">
-                  <label for="sel-esq-${idx}" style="margin:0;">Escoger esquema:</label>
+                  <label for="sel-esq-${idx}" style="margin:0;">Esquema:</label>
                   <select id="sel-esq-${idx}">${optsHtml}</select>
                 </div>
-                <button type="button" class="btn-confirm-esq" onclick="aplicarEsquema(${idx})">Calcular PXQ con este esquema</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn-cons" onclick="mostrarConsideracion(${idx})">Consideración</button>
+                  <button type="button" class="btn-confirm-esq" onclick="aplicarEsquema(${idx})">Calcular PXQ con este esquema</button>
+                </div>
               </div>
-
+              <div class="cons-box no-export" id="cons-${idx}"></div>
               <div class="pxq-panel" id="pxq-panel-${idx}"></div>
-
               <div class="detalle-actions no-export">
                 <button type="button" class="toggle-btn" id="btn-det-${idx}" data-label="${labelDet}" onclick="toggleDetalle(${idx})">+ ${labelDet}</button>
                 <button type="button" class="btn-img-det" onclick="exportarSoloDetalle(${idx}, '${actSafe}_${rangoSafe}')">Exportar solo detalle (PNG)</button>
               </div>
-
               <div class="detalle-wrap" id="det-${idx}">
                 <div class="detalle-capture" id="det-capture-${idx}">
                   <div class="detalle-capture-header">${actLabel} — ${g.semanaLabel} (${g.rango})</div>
                   <table>
-                    <thead>
-                      <tr>
-                        <th>FECHA</th><th>LOGIN</th><th class="left">PDV</th><th>CLASE</th><th class="left">DISTRITO</th>
-                        <th>HORA I.</th><th>HORA F.</th><th>PP</th><th>PORTA PP</th><th>SS</th><th>OSS</th><th>UR</th>
-                      </tr>
-                    </thead>
+                    <thead><tr><th>FECHA</th><th>LOGIN</th><th class="left">PDV</th><th>CLASE</th><th class="left">DISTRITO</th><th>HORA I.</th><th>HORA F.</th><th>PP</th><th>PORTA PP</th><th>SS</th><th>OSS</th><th>UR</th></tr></thead>
                     <tbody>${filasDet}</tbody>
-                    <tfoot>
-                      <tr>
-                        <td colspan="7" class="left">TOTAL (${detalleLista.length} registros)</td>
-                        <td>${totDet.pp}</td>
-                        <td>${totDet.portaPp}</td>
-                        <td>${totDet.ss}</td>
-                        <td>${totDet.oss}</td>
-                        <td>${totDet.ur}</td>
-                      </tr>
-                    </tfoot>
+                    <tfoot><tr><td colspan="7" class="left">TOTAL (${detalleLista.length} registros)</td><td>${totDet.pp}</td><td>${totDet.portaPp}</td><td>${totDet.ss}</td><td>${totDet.oss}</td><td>${totDet.ur}</td></tr></tfoot>
                   </table>
                 </div>
               </div>
             </div>
           `;
         }).join('');
+
+        datosGrupos.forEach((_, idx) => aplicarEsquema(idx));
       } catch (e) {
         if (e.name === 'AbortError') return;
-        btn.disabled = false;
-        btn.textContent = 'Buscar';
-        err.textContent = 'Error de conexión: ' + e.message;
-        err.style.display = 'block';
+        btn.disabled = false; btn.textContent = 'Buscar';
+        err.textContent = 'Error de conexión: ' + e.message; err.style.display = 'block';
       }
     }
 
