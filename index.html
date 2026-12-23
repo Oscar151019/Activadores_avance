@@ -35,7 +35,7 @@
     .week-title { font-size: 17px; font-weight: 700; color: #0f172a; }
     .btn-img { padding: 5px 12px; background: #0f766e; color: #fff; border: none; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
 
-    .ajuste-banner { background: #fef3c7; border: 1px solid #f59e0b; color: #78350f; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; font-weight: 600; }
+    .ajuste-banner { background: #fef3c7; border: 1px solid #f59e0b; color: #78350f; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; font-weight: 700; }
 
     .admin-adj-panel { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
     .admin-adj-grid { display: grid; grid-template-columns: repeat(5, 1fr) 2fr auto auto; gap: 8px; align-items: end; margin-top: 8px; }
@@ -269,7 +269,7 @@
       if (adj.oss) partes.push(`${adj.oss > 0 ? '+' : ''}${adj.oss} OSS`);
       if (adj.ur) partes.push(`${adj.ur > 0 ? '+' : ''}${adj.ur} UR`);
       if (!partes.length && !adj.nota) return '';
-      const txt = partes.length ? `Se consideraron: ${partes.join(', ')}` : 'Consideración aplicada';
+      const txt = partes.length ? `Se consideró: ${partes.join(', ')}` : 'Consideración aplicada';
       return adj.nota ? `${txt} · Motivo: ${adj.nota}` : txt;
     }
 
@@ -356,6 +356,47 @@
         pagoOss: diff.oss * 15.0,
         subtotal: diff.pp * tarifaPp + diff.portaPp * 6.0 + ssNetas * 8.0 + diff.oss * 15.0
       };
+    }
+
+    function renderResumenPagoUsuario(g) {
+      const esq = g.esquemaAplicado || { nombre: 'Sin esquema', formulaTxt: 'PXQ directo', subtotalEsquema: 0 };
+      const pxq = g.pxqAplicado || calcularPxqDiferencia(g.totales || {});
+      const diff = pxq.diff || { pp: 0, portaPp: 0, ss: 0, oss: 0 };
+      const t = g.totales || {};
+      const subEsq = Number(esq.subtotalEsquema || 0);
+      const subPxq = Number(pxq.subtotal || 0);
+      const total = Number(g.totalAPagar ?? (subEsq + subPxq));
+
+      const consolidadoHtml = mostrarMonto ? `
+        <div class="mini-box">
+          <h4>Total a Cobrar</h4>
+          <table>
+            <tr><th class="left">Rubro</th><th>Detalle</th><th>Monto</th></tr>
+            <tr><td class="left">Esquema</td><td>${esq.nombre} (${esq.formulaTxt})</td><td><strong>${money(subEsq)}</strong></td></tr>
+            <tr><td class="left">PXQ restante</td><td>Diferencia a PXQ</td><td><strong>${money(subPxq)}</strong></td></tr>
+            <tr class="grand-total"><td class="left" colspan="2">TOTAL A COBRAR</td><td>${money(total)}</td></tr>
+          </table>
+        </div>
+      ` : '';
+
+      return `
+        <div class="pxq-panel" style="display:block;">
+          <div class="grid-pxq ${mostrarMonto ? '' : 'solo'}">
+            <div class="mini-box">
+              <h4>Esquema alcanzado y PXQ restante (${esq.nombre})</h4>
+              <table>
+                <tr><th class="left">Concepto</th><th>Total</th><th>Esquema</th><th>PXQ</th><th>Tarifa</th><th>Subtotal</th></tr>
+                <tr><td class="left">PP</td><td>${t.pp || 0}</td><td>${(esq.consumo && esq.consumo.pp) || 0}</td><td><strong>${diff.pp}</strong></td><td>${money(pxq.tarifaPp)}</td><td>${money(pxq.pagoPp)}</td></tr>
+                <tr><td class="left">Porta PP</td><td>${t.portaPp || 0}</td><td>${(esq.consumo && esq.consumo.portaPp) || 0}</td><td><strong>${diff.portaPp}</strong></td><td>${money(6)}</td><td>${money(pxq.pagoPorta)}</td></tr>
+                <tr><td class="left">SS netas</td><td>${t.ss || 0}</td><td>${(esq.consumo && esq.consumo.ss) || 0}</td><td><strong>${pxq.ssNetas || 0}</strong></td><td>${money(8)}</td><td>${money(pxq.pagoSs)}</td></tr>
+                <tr><td class="left">OSS</td><td>${t.oss || 0}</td><td>${(esq.consumo && esq.consumo.oss) || 0}</td><td><strong>${diff.oss}</strong></td><td>${money(15)}</td><td>${money(pxq.pagoOss)}</td></tr>
+                <tr class="total-row"><td class="left" colspan="5">Subtotal PXQ</td><td>${money(subPxq)}</td></tr>
+              </table>
+            </div>
+            ${consolidadoHtml}
+          </div>
+        </div>
+      `;
     }
 
     function aplicarEsquema(idx) {
@@ -550,7 +591,9 @@
                 ${esquemasCardHtml}
               </div>
               ${selectorAdminHtml}
-              <div class="pxq-panel" id="pxq-panel-${idx}"></div>
+              ${esVistaAdmin
+                ? `<div class="pxq-panel" id="pxq-panel-${idx}"></div>`
+                : renderResumenPagoUsuario(g)}
               <div class="detalle-actions no-export">
                 <button type="button" class="toggle-btn" id="btn-det-${idx}" data-label="${labelDet}" onclick="toggleDetalle(${idx})">+ ${labelDet}</button>
                 <button type="button" class="btn-img-det" onclick="exportarSoloDetalle(${idx}, '${actSafe}_${rangoSafe}')">Exportar solo detalle (PNG)</button>
