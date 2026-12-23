@@ -580,7 +580,7 @@
           }, { pp: 0, portaPp: 0, ss: 0, oss: 0, ur: 0 });
 
           const filasDet = detalleLista.map(d => `
-            <tr><td>${d.fecha}</td><td>${d.login || ''}</td><td class="left">${d.pdv}</td><td>${d.clase}</td><td class="left">${d.distrito}</td><td>${d.horaI}</td><td>${d.horaF}</td><td>${d.pp}</td><td>${d.portaPp}</td><td>${d.ss}</td><td>${d.oss}</td><td>${d.ur}</td></tr>
+            <tr><td>${d.fecha}</td><td>${d.login || ''}</td><td class="left">${d.pdv}</td><td>${d.clase}</td><td class="left">${d.distrito}</td><td>${d.horaI}</td><td>${d.horaF}</td><td>${d.turnoValido || (Number(d.pp || 0) >= 6 ? 'SI' : 'NO')}</td><td>${d.pp}</td><td>${d.portaPp}</td><td>${d.ss}</td><td>${d.oss}</td><td>${d.ur}</td></tr>
           `).join('');
 
           const labelDet = `Ver detalle de ventas (${detalleLista.length} registros)`;
@@ -622,9 +622,9 @@
                 <div class="detalle-capture" id="det-capture-${idx}">
                   <div class="detalle-capture-header">${actLabel} — ${g.semanaLabel} (${g.rango})</div>
                   <table>
-                    <thead><tr><th>FECHA</th><th>LOGIN</th><th class="left">PDV</th><th>CLASE</th><th class="left">DISTRITO</th><th>HORA I.</th><th>HORA F.</th><th>PP</th><th>PORTA PP</th><th>SS</th><th>OSS</th><th>UR</th></tr></thead>
+                    <thead><tr><th>FECHA</th><th>LOGIN</th><th class="left">PDV</th><th>CLASE</th><th class="left">DISTRITO</th><th>HORA I.</th><th>HORA F.</th><th>TURNO</th><th>PP</th><th>PORTA PP</th><th>SS</th><th>OSS</th><th>UR</th></tr></thead>
                     <tbody>${filasDet}</tbody>
-                    <tfoot><tr><td colspan="7" class="left">TOTAL (${detalleLista.length} registros)</td><td>${totDet.pp}</td><td>${totDet.portaPp}</td><td>${totDet.ss}</td><td>${totDet.oss}</td><td>${totDet.ur}</td></tr></tfoot>
+                    <tfoot><tr><td colspan="8" class="left">TOTAL (${detalleLista.length} registros)</td><td>${totDet.pp}</td><td>${totDet.portaPp}</td><td>${totDet.ss}</td><td>${totDet.oss}</td><td>${totDet.ur}</td></tr></tfoot>
                   </table>
                 </div>
               </div>
