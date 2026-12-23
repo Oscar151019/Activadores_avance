@@ -590,7 +590,7 @@
           return `
             <div class="week-card" id="week-card-${idx}">
               <div class="week-header">
-                <div class="week-title">${actLabel} — ${g.semanaLabel} (${g.rango}) · Turnos: ${t.turnos || 0}</div>
+                <div class="week-title">${actLabel} — ${g.semanaLabel} (${g.rango}) · Turnos válidos: ${t.turnos || 0} / ${t.registros || detalleLista.length} días</div>
                 <div class="header-actions"><button class="btn-img no-export" onclick="exportarSemana(${idx}, '${rangoSafe}')">Exportar tarjeta PNG</button></div>
               </div>
               ${bannerAdjHtml}
@@ -600,7 +600,8 @@
                   <h4>Resumen de Ventas${textoAdj ? ' (Total evaluado)' : ''}</h4>
                   <table>
                     <tr><th class="left">Indicador</th><th>Total</th></tr>
-                    <tr><td class="left">Turnos</td><td><strong>${t.turnos || 0}</strong></td></tr>
+                    <tr><td class="left">Turnos válidos (PP ≥ 6)</td><td><strong>${t.turnos || 0}</strong></td></tr>
+                    <tr><td class="left">Días / registros</td><td><strong>${t.registros || detalleLista.length}</strong></td></tr>
                     <tr><td class="left">PP</td><td><strong>${t.pp}</strong></td></tr>
                     <tr><td class="left">Porta PP</td><td><strong>${t.portaPp}</strong></td></tr>
                     <tr><td class="left">SS (total)</td><td><strong>${t.ss}</strong></td></tr>
